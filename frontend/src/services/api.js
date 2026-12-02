@@ -17,7 +17,7 @@ if (import.meta.env.PROD && !configuredApiUrl) {
 
 const api = axios.create({
   baseURL: BASE_URL,
-  timeout: 60000,
+  timeout: 90000,
 });
 
 /**

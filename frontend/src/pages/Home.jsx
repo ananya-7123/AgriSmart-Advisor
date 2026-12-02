@@ -113,7 +113,9 @@ export default function Home() {
       console.error('Analysis error:', err);
       setError(
         err.response?.data?.error ||
-        'Analysis failed. Make sure the Flask server is running on localhost:5000.'
+        (import.meta.env.PROD
+          ? 'Analysis failed. The prediction server may be waking up — please wait a moment and try again.'
+          : 'Analysis failed. Make sure the Flask server is running on localhost:5000.')
       );
     } finally {
       setLoading(false);

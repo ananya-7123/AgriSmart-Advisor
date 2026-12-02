@@ -61,7 +61,7 @@ export default function ResultCard({ result, mode }) {
                 <div className="result-section">
                   <div className="result-section-title">Top 3 Crop Suggestions</div>
                   <div className="top3-list">
-                    {(mode === 'full' ? result.ml?.top3_crops : result.top3_crops).map((item, i) => (
+                    {((mode === 'full' ? result.ml?.top3_crops : result.top3_crops) || []).map((item, i) => (
                       <div key={i} className="top3-item">
                         <span className="crop-name">{item.crop}</span>
                         <span className="crop-conf">{(item.confidence * 100).toFixed(1)}%</span>
